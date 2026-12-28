@@ -1,6 +1,8 @@
 // Builds the agent-readable files from the JD, WORK and TESTI arrays in index.html.
 // Run after editing any of them:  node tools/build-agent-files.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
 const root = new URL('../', import.meta.url);
@@ -243,7 +245,31 @@ page('contact', 'ContactPage', 'Contact', 'How to reach Utkarsh Pandey: LinkedIn
 page('terms', 'WebPage', 'Terms and privacy', 'How content on this site may be used, what it stores and which third parties it loads.',
   TERMS.map(([h, t]) => `<h2>${esc(h)}</h2>\n<p>${inline(t)}</p>`).join('\n'));
 
+// <lastmod> per URL: the date that page's content last actually changed. Each page (its .html and .md) is hashed and the
+// hash is kept in tools/lastmod.json; the date only moves forward when the hash changes, so unchanged pages keep their date.
+// The first time a page is seen its date comes from its last git commit (or the file's modified time).
+const PAGES = ['', 'about/', 'work/', 'contact/', 'terms/'];
+const stateUrl = new URL('tools/lastmod.json', root);
+const state = existsSync(stateUrl) ? JSON.parse(readFileSync(stateUrl, 'utf8')) : {};
+const day = (d) => d.toISOString().slice(0, 10);
+const firstSeen = (files) => {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();
+    if (iso) return iso.slice(0, 10);
+  } catch (e) { /* not a git checkout */ }
+  return day(new Date(Math.max(...files.map((f) => statSync(new URL(f, root)).mtimeMs))));
+};
+const lastmod = Object.fromEntries(PAGES.map((p) => {
+  const files = [`${p}index.html`, `${p}index.md`];
+  const hash = createHash('sha256').update(files.map((f) => readFileSync(new URL(f, root))).join('\u0000')).digest('hex');
+  const prev = state[p || '/'];
+  if (!prev) state[p || '/'] = { hash, lastmod: firstSeen(files) };
+  else if (prev.hash !== hash) state[p || '/'] = { hash, lastmod: day(new Date()) };
+  return [p, state[p || '/'].lastmod];
+}));
+writeFileSync(stateUrl, JSON.stringify(state, null, 2) + '\n');
+
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', 'about/', 'work/', 'contact/', 'terms/'].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
+${PAGES.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod[p]}</lastmod></url>`).join('\n')}
 </urlset>`);
