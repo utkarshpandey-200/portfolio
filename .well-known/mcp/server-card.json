@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.pandeyutkarsh/portfolio",
+  "title": "Utkarsh Pandey portfolio",
+  "version": "1.0.0",
+  "description": "Read-only access to Utkarsh Pandey's profile, marketing case studies and contact links.",
+  "websiteUrl": "https://pandeyutkarsh.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pandeyutkarsh.com/mcp",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18"]
+    }
+  ],
+  "serverInfo": { "name": "com.pandeyutkarsh/portfolio", "title": "Utkarsh Pandey portfolio", "version": "1.0.0" },
+  "transport": { "type": "streamable-http", "endpoint": "https://pandeyutkarsh.com/mcp" },
+  "capabilities": { "tools": {} }
+}

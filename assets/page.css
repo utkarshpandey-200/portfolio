@@ -1,0 +1,23 @@
+/* Shared by /about, /work, /contact and /terms. Colours match the homepage. */
+:root { --paper: #FFF8EC; --ink: #13233A; --ink-2: #4B5D72; --line: rgba(19,35,58,.14); --link: #B93A1E; color-scheme: light; }
+html[data-theme="night"] { --paper: #0F1A2B; --ink: #F4EEE0; --ink-2: #A8B4C4; --line: rgba(244,238,224,.16); --link: #FFB59E; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+header, main, footer { width: min(46rem, 100%); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+header { padding-block: 20px; }
+.name { font-weight: 800; letter-spacing: -.03em; color: inherit; text-decoration: none; }
+main { padding-block: clamp(32px, 8vh, 80px); }
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+h1 { margin: 0 0 28px; font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 800; }
+h2 { margin: 56px 0 14px; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; }
+h3 { margin: 30px 0 8px; font-size: 1.25rem; letter-spacing: -.02em; }
+.lead { font-size: 1.3rem; line-height: 1.4; }
+.meta { margin: 0; color: var(--ink-2); }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 2.5px solid #FF6B4A; outline-offset: 3px; border-radius: 4px; }
+li { margin-block: 6px; }
+article + article { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 8px; }
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { color: var(--ink-2); }
+footer a[aria-current] { color: var(--ink); text-decoration: none; }

@@ -1,0 +1,6 @@
+# search: show in search results. ai-input: use in live AI answers. ai-train: train or fine-tune models.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://pandeyutkarsh.com/sitemap.xml

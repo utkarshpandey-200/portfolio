@@ -1,0 +1,18 @@
+# Utkarsh Pandey
+
+> Personal portfolio. Growth marketer in India with nine years across brand, performance and lifecycle marketing. Currently Growth Marketing Manager at Corridor Platforms, Bengaluru.
+
+Every page below also has a Markdown version: send `Accept: text/markdown`, or use the links here.
+
+## Pages
+
+- [Home](https://pandeyutkarsh.com/index.md): overview, experience, selected work and testimonials
+- [About](https://pandeyutkarsh.com/about/index.md): background and full work history
+- [Case studies](https://pandeyutkarsh.com/work/index.md): Influencer program, Online Events, Women Who Dream, Referral program, MPOWERing Dreams Tour
+- [Contact](https://pandeyutkarsh.com/contact/index.md): LinkedIn, email and resume
+- [Terms and privacy](https://pandeyutkarsh.com/terms/index.md): content use and data
+
+## Tools
+
+- [MCP server](https://pandeyutkarsh.com/mcp): read-only, no sign-in, Streamable HTTP
+- [MCP server card](https://pandeyutkarsh.com/.well-known/mcp/server-card.json): connection details
